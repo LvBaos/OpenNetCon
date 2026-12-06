@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Vòng "O" hở (Open) -->
+    <path
+        android:pathData="M79.77,43.06 A28,28 0 1,1 64.94,28.23"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="5" />
+    <!-- Sóng Wi-Fi -->
+    <path
+        android:pathData="M48.65,55.06 A8,8 0 0,1 59.35,55.06 M43.96,49.85 A15,15 0 0,1 64.04,49.85 M39.28,44.65 A22,22 0 0,1 68.72,44.65"
+        android:strokeColor="#7DD3FC"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,58 a3,3 0 1,1 0,6 a3,3 0 1,1 0,-6"
+        android:fillColor="#FFFFFF" />
+    <!-- Hai nút ở hai đầu khe hở -->
+    <path
+        android:pathData="M64.94,23.23 a5,5 0 1,1 0,10 a5,5 0 1,1 0,-10"
+        android:fillColor="#34D399" />
+    <path
+        android:pathData="M79.77,38.06 a5,5 0 1,1 0,10 a5,5 0 1,1 0,-10"
+        android:fillColor="#60A5FA" />
+</vector>
