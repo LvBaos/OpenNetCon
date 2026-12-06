@@ -163,8 +163,7 @@ fun PingScreen(vm: AppViewModel, initialHost: String, onBack: () -> Unit) {
                 if (recv > 0) " • min/avg/max ${"%.1f".format(minMs)}/${"%.1f".format(sum / recv)}/${"%.1f".format(maxMs)} ms" else "",
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        OutputBox(lines.joinToString("
-"))
+        OutputBox(lines.joinToString("\n"))
     }
 }
 
@@ -208,8 +207,7 @@ fun TraceScreen(vm: AppViewModel, initialHost: String, onBack: () -> Unit) {
             }
         ) { Text(if (running) "Dừng" else "Bắt đầu truy vết") }
         if (running) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-        OutputBox(lines.joinToString("
-"))
+        OutputBox(lines.joinToString("\n"))
     }
 }
 
