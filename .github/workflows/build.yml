@@ -19,10 +19,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses >/dev/null || true
+      - name: Setup Android SDK environment
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          CMDLINE_BIN="$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -n "$CMDLINE_BIN" ]; then
+            echo "$(dirname "$CMDLINE_BIN")" >> "$GITHUB_PATH"
+            yes | "$CMDLINE_BIN" --sdk_root="$SDK_DIR" --licenses >/dev/null || true
+          fi
 
       - uses: gradle/actions/setup-gradle@v4
 
@@ -51,8 +57,13 @@ jobs:
       - name: Verify signature
         continue-on-error: true
         run: |
-          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner"
-          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          APKSIGNER="$(find "$SDK_DIR/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
+          else
+            echo "Không tìm thấy apksigner trên runner, bỏ qua bước kiểm tra chữ ký."
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
